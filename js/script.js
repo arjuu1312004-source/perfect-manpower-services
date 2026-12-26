@@ -310,10 +310,6 @@ var THEMEMASCOT = {};
 				delay: 4000,
 				disableOnInteraction: false,
 			},
-			pagination: {
-				el: ".service-pagination",
-				clickable: true,
-			},
 			breakpoints: {
 				320: {
 					slidesPerView: 1,
