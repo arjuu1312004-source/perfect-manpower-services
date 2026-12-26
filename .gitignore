@@ -1,0 +1,8 @@
+PERFECT.zip
+.vercel/
+.env
+.env.*
+*.log
+*.bak
+.DS_Store
+Thumbs.db
