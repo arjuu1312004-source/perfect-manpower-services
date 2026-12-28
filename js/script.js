@@ -303,21 +303,25 @@ var THEMEMASCOT = {};
 	//service-carousel
 	if ($(".service-slider").length) {
 		var swiper = new Swiper(".service-slider", {
-			spaceBetween: 30,
-			speed: 1000,
+			spaceBetween: 20,
+			speed: 650,
 			loop: true,
 			autoplay: {
-				delay: 4000,
+				delay: 3500,
 				disableOnInteraction: false,
+			},
+			navigation: {
+				nextEl: ".service-nav-next",
+				prevEl: ".service-nav-prev",
 			},
 			breakpoints: {
 				320: {
 					slidesPerView: 1,
 				},
-				991: {
+				768: {
 					slidesPerView: 2,
 				},
-				1399: {
+				1200: {
 					slidesPerView: 3,
 				},
 			},

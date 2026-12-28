@@ -4,7 +4,10 @@
    Palette strictly preserved: Black (#000 / #111), White (#fff), Logo Gold (#ecb74f)
    ===================================================================== */
 
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap");
+
 :root {
+  --mm-card-title-font: "Playfair Display", Georgia, serif;
   --mm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --mm-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
   --mm-gold: #ecb74f;
@@ -44,12 +47,13 @@ html {
 }
 
 @media (min-width: 992px) {
+  .header-style-one .main-box {
+    justify-content: flex-start;
+  }
   .header-style-one .main-box .nav-outer {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    margin: 0 !important;
+    position: static;
+    transform: none;
+    margin: 0 0 0 48px !important;
   }
   .header-style-one .outer-box {
     display: flex !important;
@@ -69,7 +73,7 @@ html {
 .header-style-one .main-box .nav-outer .nav .navigation {
   display: flex;
   align-items: center;
-  gap: 44px;
+  gap: 36px;
   margin: 0;
   padding: 0;
 }
@@ -198,21 +202,8 @@ h1, h2, h3, .sec-title .title {
 }
 
 /* ---------------------------------------------------------------------
-   2. Top Gold Scroll Progress Rail
+   2. (Top scroll progress bar removed)
    --------------------------------------------------------------------- */
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, #ecb74f 0%, #f5d388 55%, #d69c2f 100%);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  z-index: 10000;
-  pointer-events: none;
-  will-change: transform;
-}
 
 /* ---------------------------------------------------------------------
    3. Glassmorphic Scrolled Sticky Header
@@ -787,17 +778,169 @@ h1, h2, h3, .sec-title .title {
 }
 
 /* ---------------------------------------------------------------------
-   7. Industries Slider Cards — Spotlight Sheen & Magnetic Pill
+   7. Industries Slider Cards — Compact Proportions, Side Arrows & Hover
    --------------------------------------------------------------------- */
+.service-section {
+  padding-top: 84px !important;
+  padding-bottom: 84px !important;
+}
+
+.service-section .sec-title {
+  margin-bottom: 34px !important;
+}
+
+.service-section .service-slider-wrap {
+  position: relative;
+}
+
+.service-section .service-slider {
+  margin-right: 0 !important;
+}
+
+.service-section .service-slider .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.service-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 183, 79, 0.65);
+  background-color: #111111;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.22s var(--mm-ease-out),
+              color 0.22s var(--mm-ease-out),
+              transform 0.22s var(--mm-ease-out),
+              border-color 0.22s var(--mm-ease-out);
+}
+
+.service-nav-btn:hover {
+  background-color: var(--mm-gold);
+  border-color: var(--mm-gold);
+  color: #111111;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.service-nav-prev {
+  left: -22px;
+}
+
+.service-nav-next {
+  right: -22px;
+}
+
+@media (max-width: 1460px) {
+  .service-nav-prev {
+    left: 10px;
+  }
+  .service-nav-next {
+    right: 10px;
+  }
+}
+
 .service-block {
+  width: 100%;
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
-  transition: transform 0.45s var(--mm-ease-out), box-shadow 0.45s var(--mm-ease-out);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.14);
+  transition: transform 0.4s var(--mm-ease-out), box-shadow 0.4s var(--mm-ease-out);
+}
+
+.service-block .content-box {
+  padding: 26px 34px 26px 24px !important;
+  gap: 14px !important;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.service-block .content-box .icon {
+  margin-bottom: 0 !important;
+}
+
+.service-block .content-box .icon svg,
+.service-block .content-box .icon img {
+  width: 48px !important;
+  height: 48px !important;
+}
+
+.service-block .content-box .content .title {
+  font-size: 20px !important;
+  line-height: 1.25 !important;
+  margin: 0 0 8px !important;
+}
+
+.service-block .content-box .content .text {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+.service-block .image-box {
+  flex: 0 0 140px;
+  min-width: 140px !important;
+  width: 140px;
+  height: auto;
+}
+
+.service-block .image-box .image {
+  height: 100%;
+  margin: 0;
+}
+
+.service-block .image-box .image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-block .arry-btn {
+  width: 42px !important;
+  height: 74px !important;
+  line-height: 74px !important;
+  right: 119px !important;
+  border-radius: 22px !important;
+  font-size: 12px !important;
+}
+
+@media (max-width: 575.98px) {
+  .service-section {
+    padding-top: 60px !important;
+    padding-bottom: 60px !important;
+  }
+  .service-block .image-box {
+    flex: none;
+    width: 100%;
+    min-width: 0 !important;
+    height: 180px !important;
+  }
+  .service-block .arry-btn {
+    right: 14px !important;
+    top: 14px !important;
+    transform: none !important;
+    width: 40px !important;
+    height: 40px !important;
+    line-height: 40px !important;
+    border-radius: 50% !important;
+  }
+  .service-nav-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 13px;
+  }
 }
 
 .service-block:hover {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   box-shadow: 0 28px 65px rgba(0, 0, 0, 0.22);
 }
 
@@ -1030,10 +1173,20 @@ h1, h2, h3, .sec-title .title {
   color: #000000 !important;
 }
 
-.office-map-frame {
+.office-map-frame,
+.contact-details .content-column .inner-column .google-map .office-map-frame {
   width: 100%;
   background-color: #f4f4f4;
-  overflow: visible;
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.contact-section-four .google-map .office-map-frame {
+  border-radius: 17px;
+}
+
+.contact-details .content-column .inner-column .google-map iframe {
+  height: 430px !important;
 }
 
 .contact-section-four .google-map iframe {
@@ -1315,15 +1468,24 @@ h1, h2, h3, .sec-title .title {
   }
 }
 
+/* Tile card title font matching user's serif specimen */
+.contact-details-block .title,
+.feature-block .inner-box .title,
+.service-block .content-box .content .title,
+.service-block .content-box .content .title a,
+.choose-block .content-box .title,
+.home-our-service .row > .col-md-4:not(.text-center) > div h4 {
+  font-family: var(--mm-card-title-font) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 /* ---------------------------------------------------------------------
    13. Accessibility — Respect Reduced Motion
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .scroll-progress-bar {
-    display: none;
   }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

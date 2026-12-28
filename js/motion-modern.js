@@ -9,13 +9,7 @@
   var prefersReducedMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Add top gold scroll progress bar
-  var progressBar = document.createElement("div");
-  progressBar.className = "scroll-progress-bar";
-  progressBar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(progressBar);
-
-  // 2. Frosted sticky header state on scroll
+  // 1. Frosted sticky header state on scroll
   var header = document.querySelector(".header-style-one");
   function updateHeaderScroll() {
     if (!header) return;
@@ -28,19 +22,7 @@
   window.addEventListener("scroll", updateHeaderScroll, { passive: true });
   updateHeaderScroll();
 
-  // 3. Fallback native scroll progress if reduced motion / no GSAP
-  function updateNativeProgress() {
-    var doc = document.documentElement;
-    var max = doc.scrollHeight - doc.clientHeight;
-    var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    progressBar.style.transform = "scaleX(" + pct + ")";
-  }
-
   if (prefersReducedMotion || typeof window.gsap === "undefined") {
-    if (!prefersReducedMotion) {
-      window.addEventListener("scroll", updateNativeProgress, { passive: true });
-      updateNativeProgress();
-    }
     return;
   }
 
@@ -48,23 +30,6 @@
   var hasST = typeof window.ScrollTrigger !== "undefined";
   if (hasST) {
     gsap.registerPlugin(window.ScrollTrigger);
-  }
-
-  // Smooth scroll progress rail
-  if (hasST) {
-    gsap.to(progressBar, {
-      scaleX: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: document.body,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.15
-      }
-    });
-  } else {
-    window.addEventListener("scroll", updateNativeProgress, { passive: true });
-    updateNativeProgress();
   }
 
   // 4. Cursor-reactive soft gold spotlight on dark cards
