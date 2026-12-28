@@ -22,6 +22,32 @@
   window.addEventListener("scroll", updateHeaderScroll, { passive: true });
   updateHeaderScroll();
 
+  // 2. Bold & highlight active page in top navigation menu
+  var currentPath = (window.location.pathname || "").split("/").pop().toLowerCase();
+  if (!currentPath || currentPath === "/") {
+    currentPath = "index.html";
+  }
+  var currentSlug = currentPath.replace(/\.html$/, "");
+
+  var navLinks = document.querySelectorAll(".header-style-one .main-menu .navigation a[href]");
+  navLinks.forEach(function (link) {
+    var href = (link.getAttribute("href") || "").split("?")[0].split("#")[0].toLowerCase();
+    if (!href || href === "#" || href.indexOf("http") === 0) return;
+    var linkSlug = href.split("/").pop().replace(/\.html$/, "");
+    if (linkSlug === currentSlug) {
+      link.classList.add("is-active");
+      var li = link.closest("li");
+      if (li) li.classList.add("current");
+      var parentDropdown = link.closest("li.dropdown");
+      if (parentDropdown) parentDropdown.classList.add("current");
+    }
+  });
+
+  var contactBtn = document.querySelector(".header-style-one .header-contact-btn");
+  if (contactBtn && currentSlug === "contact") {
+    contactBtn.classList.add("is-active");
+  }
+
   if (prefersReducedMotion || typeof window.gsap === "undefined") {
     return;
   }

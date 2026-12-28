@@ -53,12 +53,12 @@ html {
   .header-style-one .main-box .nav-outer {
     position: static;
     transform: none;
-    margin: 0 0 0 48px !important;
+    margin: 0 36px 0 auto !important;
   }
   .header-style-one .outer-box {
     display: flex !important;
     align-items: center;
-    margin-left: auto;
+    margin-left: 0;
   }
 }
 
@@ -443,8 +443,26 @@ h1, h2, h3, .sec-title .title {
   transition: transform 0.32s var(--mm-ease-out);
 }
 
-.header-style-one .main-box .nav-outer .nav .navigation > li:hover > a:not([href="contact.html"])::after {
+.header-style-one .main-box .nav-outer .nav .navigation > li:hover > a:not([href="contact.html"])::after,
+.header-style-one .main-box .nav-outer .nav .navigation > li.current > a:not([href="contact.html"])::after {
   transform: scaleX(1);
+}
+
+.header-style-one .main-box .nav-outer .nav .navigation > li.current > a {
+  font-weight: 700 !important;
+  color: #000000 !important;
+}
+
+.header-style-one .main-menu .navigation > li.dropdown > ul > li.current > a {
+  font-weight: 700 !important;
+  color: #000000 !important;
+  background-color: rgba(236, 183, 79, 0.16);
+}
+
+.header-style-one .header-contact-btn.is-active {
+  font-weight: 700 !important;
+  background-color: var(--mm-gold);
+  color: #000000 !important;
 }
 
 .header-style-one .header-top .top-right {
@@ -1394,6 +1412,47 @@ h1, h2, h3, .sec-title .title {
 .footer-style-one .user-links li a:hover {
   color: var(--mm-gold) !important;
   transform: translateX(5px);
+}
+
+.footer-style-one .footer-top .footer-social-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.footer-style-one .footer-top .footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background-color: var(--mm-gold);
+  color: #111111 !important;
+  text-decoration: none;
+  transition: transform 0.22s var(--mm-ease-out), background-color 0.22s var(--mm-ease-out);
+}
+
+.footer-style-one .footer-top .footer-social-links a:hover {
+  background-color: #f6ca73;
+  transform: translateY(-2px);
+}
+
+.footer-style-one .footer-top .info-item ul li .footer-social-links a i {
+  display: inline-block;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  line-height: 1 !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  color: #111111 !important;
+  font-size: 15px !important;
+  margin: 0 !important;
+  animation: none !important;
 }
 
 /* ---------------------------------------------------------------------
