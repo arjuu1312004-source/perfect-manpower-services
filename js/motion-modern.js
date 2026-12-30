@@ -207,10 +207,64 @@
     }
   }
 
+  // 7. Expertise Across All Industries compact auto-moving carousel
+  function initIndustriesSlider() {
+    var el = document.querySelector(".industries-slider");
+    if (!el || typeof window.Swiper === "undefined") return;
+    var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    new window.Swiper(el, {
+      speed: 750,
+      loop: true,
+      watchOverflow: true,
+      autoplay: prefersReduced ? false : {
+        delay: 2400,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      navigation: {
+        nextEl: ".industries-nav-next",
+        prevEl: ".industries-nav-prev"
+      },
+      pagination: {
+        el: ".industries-pagination",
+        clickable: true
+      },
+      breakpoints: {
+        0: {
+          slidesPerView: 1.25,
+          slidesPerGroup: 1,
+          spaceBetween: 12
+        },
+        576: {
+          slidesPerView: 2,
+          slidesPerGroup: 1,
+          spaceBetween: 14
+        },
+        768: {
+          slidesPerView: 3,
+          slidesPerGroup: 1,
+          spaceBetween: 14
+        },
+        992: {
+          slidesPerView: 4,
+          slidesPerGroup: 1,
+          spaceBetween: 14
+        },
+        1200: {
+          slidesPerView: 5,
+          slidesPerGroup: 1,
+          spaceBetween: 14
+        }
+      }
+    });
+  }
+
   if (document.readyState === "complete") {
+    initIndustriesSlider();
     initReveals();
   } else {
     window.addEventListener("load", function () {
+      initIndustriesSlider();
       setTimeout(initReveals, 180);
     });
   }
