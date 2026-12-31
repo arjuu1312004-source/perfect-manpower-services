@@ -53,6 +53,20 @@ p, a, li, button, input, textarea, select, label,
   box-sizing: border-box;
 }
 
+.header-style-one .header-top {
+  padding: 4px 0 !important;
+}
+
+.header-style-one .header-top .top-left .info-list {
+  line-height: 1.4 !important;
+  gap: 20px !important;
+}
+
+.header-style-one .header-top .top-left .info-list li,
+.header-style-one .header-top .top-left .info-list a {
+  line-height: 1.4 !important;
+}
+
 .header-style-one .main-box {
   position: relative;
   min-height: 68px;
