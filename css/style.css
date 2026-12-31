@@ -1,5 +1,5 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..700;1,300..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap");
 @import url("animate.css");
 @import url("swiper.min.css");
 @import url("jquery.fancybox.min.css");
@@ -55,8 +55,8 @@
   --border-light: rgb(255 255 255 / 10%);
   --link-color: var(--headings-color);
   --link-hover-color: var(--headings-color);
-  --title-font: "Source Serif 4", Georgia, serif;
-  --text-font: "Source Sans 3", system-ui, sans-serif;
+  --title-font: "Cardo", Georgia, serif;
+  --text-font: "Cardo", Georgia, serif;
   --body-font-size: 18px;
   --body-line-height: 36px;
   --body-font-weight: 400;
@@ -12829,7 +12829,7 @@ CONTACT Details
 }
 .gallery-block-one .content-box .title {
   color: var(--theme-color-light);
-  font-family: "Gilda Display";
+  font-family: var(--title-font);
   font-size: 32px;
   font-style: normal;
   font-weight: 400;
@@ -12849,7 +12849,7 @@ CONTACT Details
 }
 .gallery-block-one .content-box .theme-btn {
   color: #6A6F78;
-  font-family: "Barlow";
+  font-family: var(--text-font);
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -16335,7 +16335,7 @@ CONTACT Details
 }
 .news-block-three .inner-box .content-box .post-meta .categories a {
   color: #222222;
-  font-family: "Gilda Display";
+  font-family: var(--title-font);
   font-size: 14px;
   font-weight: 400;
   line-height: 30px;
@@ -16343,7 +16343,7 @@ CONTACT Details
 }
 .news-block-three .inner-box .content-box .post-meta .date {
   color: #6A6F78;
-  font-family: "Barlow";
+  font-family: var(--text-font);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -20622,7 +20622,7 @@ CONTACT Details
   font-size: 18px;
   color: #707070;
   font-style: italic;
-  font-family: "Jost", sans-serif;
+  font-family: var(--text-font);
   margin-bottom: 5px;
 }
 

@@ -4,11 +4,18 @@
    Palette strictly preserved: Black (#000 / #111), White (#fff), Logo Gold (#ecb74f)
    ===================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Playfair+Display:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap");
 
 :root {
-  --mm-hero-font: "Inria Serif", Georgia, serif;
-  --mm-card-title-font: "Playfair Display", Georgia, serif;
+  --title-font: "Cardo", Georgia, serif;
+  --text-font: "Cardo", Georgia, serif;
+  --text-font2: "Cardo", Georgia, serif;
+  --font-title: "Cardo", Georgia, serif;
+  --titlt-font: "Cardo", Georgia, serif;
+  --bs-body-font-family: "Cardo", Georgia, serif;
+  --bs-font-sans-serif: "Cardo", Georgia, serif;
+  --mm-hero-font: "Cardo", Georgia, serif;
+  --mm-card-title-font: "Cardo", Georgia, serif;
   --mm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --mm-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
   --mm-gold: #ecb74f;
@@ -25,6 +32,13 @@
    --------------------------------------------------------------------- */
 html {
   scroll-behavior: smooth;
+}
+
+body,
+h1, h2, h3, h4, h5, h6,
+p, a, li, button, input, textarea, select, label,
+.btn-one, .primary-font, .secondary-font {
+  font-family: "Cardo", Georgia, serif;
 }
 
 /* Snap header, hero, and every content module onto one consistent grid rail */
