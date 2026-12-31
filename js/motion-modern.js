@@ -225,10 +225,6 @@
         nextEl: ".industries-nav-next",
         prevEl: ".industries-nav-prev"
       },
-      pagination: {
-        el: ".industries-pagination",
-        clickable: true
-      },
       breakpoints: {
         0: {
           slidesPerView: 1.25,

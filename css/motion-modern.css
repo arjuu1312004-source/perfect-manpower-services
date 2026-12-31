@@ -2233,33 +2233,6 @@ h1, h2, h3, .sec-title .title {
   outline-offset: 2px;
 }
 
-.industries-pagination {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  margin-top: 14px;
-  padding-left: 0;
-}
-
-.industries-pagination .swiper-pagination-bullet {
-  width: 9px;
-  height: 9px;
-  margin: 0 !important;
-  border-radius: 50%;
-  background-color: transparent;
-  border: 1.5px solid #111111;
-  opacity: 1;
-  cursor: pointer;
-  transition: background-color 0.25s var(--mm-ease-out), transform 0.25s var(--mm-ease-out), width 0.25s var(--mm-ease-out);
-}
-
-.industries-pagination .swiper-pagination-bullet-active {
-  background-color: #111111;
-  width: 22px;
-  border-radius: 999px;
-}
-
 @media (max-width: 1480px) {
   .industries-nav-prev {
     left: 8px;
@@ -2283,10 +2256,6 @@ h1, h2, h3, .sec-title .title {
     width: 34px;
     height: 34px;
     font-size: 18px;
-  }
-
-  .industries-pagination {
-    padding-left: 0;
   }
 }
 
@@ -2331,11 +2300,6 @@ h1, h2, h3, .sec-title .title {
 
   .industry-card__media {
     flex: 0 0 164px;
-  }
-
-  .industries-pagination {
-    padding-left: 0;
-    justify-content: center;
   }
 }
 
